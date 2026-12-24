@@ -1,27 +1,27 @@
-# 🔬 ResearchAgent
+# 🔬 Fully_Auto_Research
 
 > **The cleanest, most inspectable research agent for learning how autonomous agents actually work.**  
 > Built without black-box agent frameworks. Every stage is under 250 lines of Python, auditable, and ships with progressive runnable tutorials, concurrent DAG tool execution, and an extracted reusable calibration layer.
 
-[![CI](https://github.com/spidervirus/ResearchAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/spidervirus/ResearchAgent/actions/workflows/ci.yml)
+[![CI](https://github.com/dev09261/Fully_Auto_Research/actions/workflows/ci.yml/badge.svg)](https://github.com/dev09261/Fully_Auto_Research/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-brightgreen.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests: 100% Pass](https://img.shields.io/badge/tests-33%20passed-success.svg)]()
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="ResearchAgent Demo" width="100%" />
+  <img src="docs/assets/demo.gif" alt="Fully_Auto_Research Demo" width="100%" />
 </p>
 
 ---
 
-## 💡 Why ResearchAgent? Learn How Agents Actually Work
+## 💡 Why Fully_Auto_Research? Learn How Agents Actually Work
 
 Most agent repositories in 2026 are either:
 1. **Black-box wrappers**: Prompt chains masked by hundreds of brittle abstract classes. When the agent gets stuck in a loop or hallucinates, you can't inspect why.
 2. **Shallow tool calling**: One LLM call with a web search tool and zero verification, asserting false conclusions with total confidence.
 
-**ResearchAgent is different.** It was built from the ground up for engineers who want to understand, build, and customize autonomous agents:
+**Fully_Auto_Research is different.** It was built from the ground up for engineers who want to understand, build, and customize autonomous agents:
 
 - 📖 **100% Inspectable & Hackable**: No LangChain, CrewAI, or AutoGen abstractions. Every single module (`Planner`, `Executor`, `Verifier`, `Synthesizer`) is clean, heavily commented, and under 250 lines of pure Python.
 - 🎓 **Progressive 9-Step Runnable Curriculum**: Learn agent architecture incrementally from a raw LLM prompt up to full MCP tool integration and DAG waves.
@@ -38,8 +38,8 @@ Most agent repositories in 2026 are either:
 
 ```bash
 # Clone the repository
-git clone https://github.com/spidervirus/ResearchAgent.git
-cd ResearchAgent
+git clone https://github.com/dev09261/Fully_Auto_Research.git
+cd Fully_Auto_Research
 
 # Minimal install (standard tools + CLI)
 pip install -e .
@@ -77,10 +77,10 @@ research-agent research "Compare the top 3 open-source vector databases for a st
 
 ```python
 import asyncio
-from research_agent import ResearchAgent
+from research_agent import Fully_Auto_Research
 
 async def main():
-    agent = ResearchAgent(human_gate=False)
+    agent = Fully_Auto_Research(human_gate=False)
     answer = await agent.research(
         "Compare the top 3 open-source vector databases for 10k QPS"
     )
@@ -144,7 +144,7 @@ $ research-agent research "Compare top 3 vector databases for 10k QPS"
 
 ## 🏛️ Architecture
 
-Unlike monolithic agents, ResearchAgent operates in explicit, inspectable stages:
+Unlike monolithic agents, Fully_Auto_Research operates in explicit, inspectable stages:
 
 ```
                           ┌───────────────────────────┐
@@ -182,7 +182,7 @@ Unlike monolithic agents, ResearchAgent operates in explicit, inspectable stages
 
 ## ⚖️ Comparison
 
-| Feature | ResearchAgent | LangChain RAG | AutoGPT | Perplexity / Search Engines |
+| Feature | Fully_Auto_Research | LangChain RAG | AutoGPT | Perplexity / Search Engines |
 |---------|:---:|:---:|:---:|:---:|
 | **Targeted Research & Problem Solving** | ✅ High Focus | ⚠️ General / Framework | ⚠️ Open-ended loops | ⚠️ Consumer chat |
 | **Calibrated Confidence Score & Rationale**| ✅ Yes (0-100%) | ❌ No | ❌ No | ❌ No |
@@ -222,7 +222,7 @@ python examples/09_reusable_calibration_layer.py
 
 ## ⚖️ Reusable Confidence Calibration Layer (For Any Agent)
 
-Most agent systems (such as Claude Code, OpenClaw, Hermes, or LangChain) return raw textual answers without quantifying their uncertainty. ResearchAgent extracts its **verification and confidence scoring matrix** into a standalone, framework-agnostic package:
+Most agent systems (such as Claude Code, OpenClaw, Hermes, or LangChain) return raw textual answers without quantifying their uncertainty. Fully_Auto_Research extracts its **verification and confidence scoring matrix** into a standalone, framework-agnostic package:
 
 ```python
 from research_agent.calibration import Calibrator, EvidenceItem
@@ -283,7 +283,7 @@ See [`examples/sample_queries_and_outputs.md`](examples/sample_queries_and_outpu
 
 ## 🧪 Evaluation Harness (`evals/`)
 
-ResearchAgent includes a built-in evaluation harness in `evals/` with **10 curated technical research questions** scored against 5 explicit rubrics:
+Fully_Auto_Research includes a built-in evaluation harness in `evals/` with **10 curated technical research questions** scored against 5 explicit rubrics:
 1. **Direct Answer Decisiveness** (20 pts)
 2. **Constraint & Keyword Coverage** (25 pts)
 3. **Grounded Citation & Source Verification** (25 pts)
@@ -302,7 +302,7 @@ python evals/run_evals.py --live --limit 5
 
 ## 🔒 Code Execution Security Sandbox
 
-ResearchAgent takes code interpretation safety seriously:
+Fully_Auto_Research takes code interpretation safety seriously:
 - **Opt-in by Default**: Code execution is disabled by default (`CODE_RUNNER_ENABLED=false`). You must explicitly opt in via `.env` or `CodeRunnerTool(enabled=True)`.
 - **Hard Wall-Clock Timeout**: Subprocesses are spawned in separate process groups and killed via `os.killpg(pid, SIGKILL)` on timeout.
 - **Environment Scrubbing**: Sensitive API keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, etc.) are stripped from the child process environment.
